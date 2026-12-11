@@ -1,4 +1,5 @@
 package com.msservices.geopolitik.controllers.combat;
+import com.msservices.geopolitik.GameConstants;
 
 import com.msservices.geopolitik.connection.DatabaseConnection;
 import com.msservices.geopolitik.connection.queries.attackQueries;
@@ -54,7 +55,7 @@ public class AttackController implements interaction, attack {
     private int countryId;
     private String countryName;
 
-    private static final int ORIGIN_COUNTRY_ID = 11;
+    private static final int ORIGIN_COUNTRY_ID = GameConstants.PLAYER_COUNTRY_ID;
 
     private static final String[][] ATTACK_TYPES = {
         {"Atacar infraestructura civil", "civillian_inf_objectives", "CIVIL_INFRA"},
@@ -380,13 +381,15 @@ public class AttackController implements interaction, attack {
 
     @Override
     public void goBack() {
-        Stage stage;
+        Stage stage = null;
         if (botonCancelar != null && botonCancelar.getScene() != null) {
             stage = (Stage) botonCancelar.getScene().getWindow();
-        } else {
+        } else if (botonAtras != null && botonAtras.getScene() != null) {
             stage = (Stage) botonAtras.getScene().getWindow();
         }
-        stage.close();
+        if (stage != null) {
+            stage.close();
+        }
     }
 
     @Override
